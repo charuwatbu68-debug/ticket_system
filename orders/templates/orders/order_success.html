@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}จองบัตรสำเร็จ | TicketFlash{% endblock %}
+
+{% block content %}
+<section class="event-section narrow-section">
+    <div class="success-card">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">ORDER CONFIRMED</p>
+        <h1>บันทึกคำสั่งซื้อเรียบร้อย</h1>
+        <p class="success-intro">เก็บรหัสคำสั่งซื้อไว้สำหรับตรวจสอบรายการ</p>
+        <div class="order-summary">
+            <div><span>รหัสคำสั่งซื้อ</span><strong>#{{ order.id }}</strong></div>
+            <div><span>คอนเสิร์ต</span><strong>{{ order.events.title }}</strong></div>
+            <div><span>อีเมลผู้จอง</span><strong>{{ order.customer_email }}</strong></div>
+            <div><span>จำนวนบัตร</span><strong>{{ order.quantity }} ใบ</strong></div>
+            <div class="summary-total"><span>ยอดรวม</span><strong>{{ total_price|floatformat:2 }} บาท</strong></div>
+        </div>
+        <a href="{% url 'payments-checkout' %}" class="book-button">ไปหน้าชำระเงิน</a>
+        <a class="text-link success-back" href="{% url 'event-home' %}">กลับไปคอนเสิร์ตทั้งหมด</a>
+    </div>
+</section>
+{% endblock %}

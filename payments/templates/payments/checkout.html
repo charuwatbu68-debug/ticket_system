@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}ชำระเงินสำเร็จ - TicketFlash{% endblock %}
+
+{% block content %}
+<section class="event-section narrow-section">
+    <div class="success-card">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">PAYMENT SUCCESS</p>
+        <h1>ชำระเงินสำเร็จ</h1>
+        <p class="success-intro">กำลังสร้าง QR Code และส่งอีเมลตั๋วให้คุณ</p>
+        <a class="book-button" href="{% url 'event-home' %}">กลับไปคอนเสิร์ตทั้งหมด</a>
+    </div>
+</section>
+{% endblock %}

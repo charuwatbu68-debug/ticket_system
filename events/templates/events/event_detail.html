@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} | TicketFlash{% endblock %}
+{% block nav_events %}active{% endblock %}
+
+{% block content %}
+<section class="event-section detail-section">
+    <a class="text-link back-link" href="{% url 'event-home' %}">← กลับไปคอนเสิร์ตทั้งหมด</a>
+    <article class="detail-card">
+        <div class="detail-cover">
+            <span class="cover-label">{{ event.category.name|default:"คอนเสิร์ต" }}</span>
+            <span class="detail-cover-title">{{ event.title }}</span>
+        </div>
+        <div class="detail-content">
+            <p class="eyebrow">EVENT DETAILS</p>
+            <h1>{{ event.title }}</h1>
+            <p class="detail-description">{{ event.description|default:"ไม่มีรายละเอียดเพิ่มเติม" }}</p>
+            <div class="detail-facts">
+                <div>
+                    <span>ราคาบัตร</span>
+                    <strong>{{ event.price|floatformat:2 }} บาท</strong>
+                </div>
+                <div>
+                    <span>บัตรคงเหลือ</span>
+                    <strong>{{ event.available_tickets }} ใบ</strong>
+                </div>
+            </div>
+            {% if event.available_tickets > 0 %}
+                <a class="book-button" href="{% url 'order-create' event.pk %}">จองบัตร</a>
+            {% else %}
+                <span class="book-button disabled" aria-disabled="true">บัตรจำหน่ายหมดแล้ว</span>
+            {% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}

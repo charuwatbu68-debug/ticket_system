@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}คอนเสิร์ตทั้งหมด | TicketFlash{% endblock %}
+{% block nav_events %}active{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">LIVE EXPERIENCES</p>
+    <h1>พบทุกคอนเสิร์ต<br>ที่คุณไม่อยากพลาด</h1>
+    <p>เลือกงานที่ใช่ จองที่นั่งง่าย พร้อมรับตั๋วทันที</p>
+</section>
+
+<section class="event-section" aria-labelledby="event-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">NOW AVAILABLE</p>
+            <h2 id="event-title">คอนเสิร์ตทั้งหมด</h2>
+        </div>
+        <span class="event-count">{{ events|length }} งาน</span>
+    </div>
+
+    {% if events %}
+        <div class="event-grid">
+            {% for event in events %}
+                <article class="event-card">
+                    <div class="event-cover" aria-hidden="true">
+                        <span class="cover-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                        <span class="cover-label">{{ event.category.name|default:"คอนเสิร์ต" }}</span>
+                    </div>
+                    <div class="event-body">
+                        <p class="category">{{ event.category.name|default:"คอนเสิร์ต" }}</p>
+                        <h3>{{ event.title }}</h3>
+                        <p class="description">{{ event.description|default:"เตรียมพบกับประสบการณ์ดนตรีที่คุณจะจดจำ"|truncatechars:90 }}</p>
+                        <div class="event-meta">
+                            <span class="tickets">{{ event.available_tickets }} ที่นั่งว่าง</span>
+                            <strong>{{ event.price|floatformat:0 }} <small>บาท</small></strong>
+                        </div>
+                        <a class="book-button" href="{% url 'event-detail' event.pk %}">ดูรายละเอียด</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>ยังไม่มีข้อมูลคอนเสิร์ต</h3>
+            <p>ติดตามรายการใหม่ได้เร็ว ๆ นี้</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

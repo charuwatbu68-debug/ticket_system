@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TicketFlash - ระบบจองตั๋วคอนเสิร์ต{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'events/css/home.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'event-home' %}" aria-label="TicketFlash หน้าแรก">
+            <span class="brand-mark">TF</span>
+            <span>Ticket<span>Flash</span></span>
+        </a>
+        <nav aria-label="เมนูหลัก">
+            <a href="{% url 'event-home' %}" class="{% block nav_events %}{% endblock %}">คอนเสิร์ต</a>
+            <a href="{% url 'admin:index' %}">ผู้ดูแลระบบ</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <a class="brand" href="{% url 'event-home' %}">
+            <span class="brand-mark">TF</span>
+            <span>Ticket<span>Flash</span></span>
+        </a>
+        <span>ทุกความทรงจำ เริ่มต้นที่นี่</span>
+    </footer>
+</body>
+</html>

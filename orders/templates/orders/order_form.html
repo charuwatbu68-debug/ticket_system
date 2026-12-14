@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}จองตั๋ว: {{ event.title }} | TicketFlash{% endblock %}
+{% block content %}
+<section class="event-section narrow-section">
+    <a class="text-link back-link" href="{% url 'event-detail' event.pk %}">← กลับไปดูรายละเอียด</a>
+    <div class="form-card">
+        <div class="form-heading">
+            <p class="eyebrow">YOUR TICKETS</p>
+            <h1>จองบัตรคอนเสิร์ต</h1>
+            <p>{{ event.title }}</p>
+            <div class="form-event-meta">
+                <span>{{ event.price|floatformat:2 }} บาท / ใบ</span>
+                <span>เหลือ {{ event.available_tickets }} ใบ</span>
+            </div>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="alert-error" role="alert">กรุณาตรวจสอบข้อมูลและแก้ไขรายการที่ระบุด้านล่าง</div>
+            {% endif %}
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+                    {% if field.errors %}<small class="field-error">{{ field.errors|striptags }}</small>{% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="book-button">ยืนยันการจอง</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

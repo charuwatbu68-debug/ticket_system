@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}สร้างคำสั่งซื้อ - TicketFlash{% endblock %}
+
+{% block content %}
+<section class="event-section">
+    <div class="empty-state">
+        <p class="eyebrow">ORDER CREATED</p>
+        <h1>สร้างคำสั่งซื้อสำเร็จ</h1>
+        <p>กำลังรอชำระเงิน...</p>
+        <a class="book-button" href="{% url 'payments-checkout' %}">ดำเนินการชำระเงิน</a>
+    </div>
+</section>
+{% endblock %}
